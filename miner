@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+if [ ! -f "$ROOT/ebin/miner_cli.beam" ]; then
+    echo "Build first with make" >&2
+    exit 1
+fi
+if [ -n "${MINER_NODE:-}" ]; then
+    exec erl -noshell -name "$MINER_NODE" -pa "$ROOT/ebin" -s miner_cli main -extra "$@"
+else
+    exec erl -noshell -pa "$ROOT/ebin" -s miner_cli main -extra "$@"
+fi
